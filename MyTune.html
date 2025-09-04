@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>MyTune</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="MyTune.css">
+    </head>
+    <body>
+    
+        <div class="left-side-div">
+    <p class="title-p">MyTune</p>
+    <button class="home-button">Home</button>
+    <button class="search-button">Search</button>
+    <button class="libary-button">Libary</button>
+    <p class="libary-p">Libary</p>
+    <button class="add-file-button">Add File</button>
+    <p class="playlist-p">Playlist</p>
+    <p class="no-playlist-p">No Playlist Yet</p>
+    <input type="text" class="playlist-input" placeholder="New Playlist Name">
+    <button class="create-button">Create</button>
+    </div>
+    
+    <input type="search" class="main-input" placeholder="Search for a song,artist or album">
+    <button class="shuffle-button">Shuffle</button>
+    <button class="repeat-button">Repeat</button>
+    
+    <div class="playing-div">
+    <p class="art-button">ART</p>
+    <p class="minus-p" id="minusText">—</p>
+    <button class="back-button" id="backButton">⏮️</button>    
+    <button class="stop-button" id="playButton">▶️</button>
+    <button class="stop-button" id="pauseButton" style="display:none;" onclick="pauseMusic()">⏸️</button>
+    <button class="next-button" id="nextButton">⏭️</button>
+    <p class="sound-p">Sound</p>
+    <input type="range" class="range-input">
+    </div>
+
+    <div class="libary-div">
+    <p class="all-songs-p">All Songs in Libary</p>
+
+       <div class="song-own-div" id="firstSong"> 
+       <button class="libary-sound-button">♪</button>
+       <p class="first-song-p">SoundHelix Song 1</p>
+       <p class="demo-p">Demo Artist</p>
+       <button class="second-plus-button" id="plusButton1">+</button>
+       <button class="threepoint-button">⋯</button>
+       </div>
+
+       <div class="song-own-div" id="secondSong">
+       <button class="libary-sound-button">♪</button>
+       <p class="first-song-p">SoundHelix Song 2</p>
+       <p class="demo-p">Demo Artist</p>
+       <button class="second-plus-button" id="plusButton2">+</button>
+       <button class="threepoint-button">⋯</button>
+       </div>
+
+       <div class="song-own-div" id="thirdSong">
+       <button class="libary-sound-button">♪</button>
+       <p class="first-song-p">SoundHelix Song 3</p>
+       <p class="demo-p">Demo Artist</p>
+       <button class="second-plus-button" id="plusButton3">+</button>
+       <button class="threepoint-button">⋯</button>
+       </div>
+<!--my work start here-->
+       <div class="l-dont-know-div">
+       <p class="selected-playlist-p">Selected Playlist</p>
+       <div id="prtDiv">
+       <hr class="first-hr">
+       <p class="queue-p">Queue</p>
+       <p class="empty-p">Queue Empty</p>
+       <button class="clear-button">Clear Queue</button>
+       </div>
+           <div style="display:none;" id="workDiv"> 
+           <hr class="asdf-hr">
+           <p class="second-queue-p">Queue</p>
+           <button class="second-clear-button" id="clearButton" >Clear Queue</button>
+           <p class="SoundHelix-Song-1-p" id="soundHelix1" style="display:none;">SoundHelix Song 1</p>
+           <p class="SoundHelix-Song-2-p" id="soundHelix2" style="display:none;">SoundHelix Song 2</p>
+           <p class="SoundHelix-Song-3-p" id="soundHelix3" style="display:none;">SoundHelix Song 3</p>
+           </div>
+       </div>
+<!--my work end here-->
+       <div class="under-div">
+       <p class="second-art-button">ART</p>
+       <p class="underName" id="underName"></p>
+       <p class="music-minute-p">0:00</p>
+       <div class="progress-container-div">
+       <div class="progress-bar-div"></div>
+       <p class="second-music-minute-p">0:00</p>
+       <button class="love-button">♡</button>
+       <button class="save-button">Save</button>
+       </div>
+
+       </div>
+
+       <div class="right-side-div">
+       <p class="likes-p">Likes</p>
+       <p class="no-likes-p">No Likes Yet</p>
+       <hr class="second-hr">
+       <p class="settings-p">Settings & Help</p>
+       <p class="keyboard-p">Keyboard: Space — play/pause, ←/→ skip</p>
+       <button class="json-button">Save(.json)</button>
+       </div>
+    
+    </div>
+
+    <audio id="firstAudio"></audio>
+    <audio id="secondAudio"></audio>
+    <audio id="thirdAudio"></audio>
+
+    <input type="file" id="fileInput" accept="audio/*" webkitdirectory multiple style="display:none;">
+    
+    
+    <script>
+const firstSong = document.getElementById('firstSong');
+const secondSong = document.getElementById('secondSong');
+const thirdSong = document.getElementById('thirdSong');
+
+const firstAudio = document.getElementById('firstAudio');
+const secondAudio = document.getElementById('secondAudio');
+const thirdAudio = document.getElementById('thirdAudio');
+
+const minusText = document.getElementById('minusText');
+const underName = document.getElementById('underName');
+
+const playButton = document.getElementById('playButton');
+const pauseButton = document.getElementById('pauseButton');
+
+const backButton = document.querySelector('.back-button');
+const nextButton = document.querySelector('.next-button');
+
+const playlist = [
+  {
+    element: firstAudio,
+    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+    title: "SoundHelix Song 1"
+  },
+  {
+    element: secondAudio,
+    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+    title: "SoundHelix Song 2"
+  },
+  {
+    element: thirdAudio,
+    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+    title: "SoundHelix Song 3"
+  }
+];
+
+let currentIndex = null; 
+
+function stopAll() {
+  playlist.forEach(song => song.element.pause());
+}
+
+function playSong(index) {
+  stopAll();
+  const song = playlist[index];
+  if (!song.element.src) {
+    song.element.src = song.src;
+  }
+  song.element.play();
+
+  currentIndex = index;
+  minusText.textContent = song.title;
+  underName.textContent = song.title;
+
+  playButton.style.display = 'none';
+  pauseButton.style.display = 'inline-block';
+}
+
+firstSong.addEventListener('click', () => playSong(0));
+secondSong.addEventListener('click', () => playSong(1));
+thirdSong.addEventListener('click', () => playSong(2));
+
+playButton.addEventListener('click', function () {
+  if (currentIndex !== null) {
+    playlist[currentIndex].element.play();
+    playButton.style.display = 'none';
+    pauseButton.style.display = 'inline-block';
+  }
+});
+
+pauseButton.addEventListener('click', function () {
+  if (currentIndex !== null) {
+    playlist[currentIndex].element.pause();
+    pauseButton.style.display = 'none';
+    playButton.style.display = 'inline-block';
+  }
+});
+
+nextButton.addEventListener('click', function () {
+  if (currentIndex !== null) {
+    let nextIndex = (currentIndex + 1) % playlist.length;
+    playSong(nextIndex);
+  }
+});
+
+backButton.addEventListener('click', function () {
+  if (currentIndex !== null) {
+    let prevIndex = (currentIndex - 1 + playlist.length) % playlist.length;
+    playSong(prevIndex);
+  }
+});
+const progressContainer = document.querySelector('.progress-container-div');
+const progressBar       = document.querySelector('.progress-bar-div');
+const currentTimeEl     = document.querySelector('.music-minute-p');        
+const durationEl        = document.querySelector('.second-music-minute-p'); 
+const volumeSlider      = document.querySelector('.range-input');
+
+let currentAudio = null;
+
+function formatTime(sec) {
+  if (!isFinite(sec)) return '0:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return m + ':' + (s < 10 ? '0' + s : s);
+}
+
+function hookAudio(audio) {
+  if (currentAudio) {
+    currentAudio.removeEventListener('timeupdate', onTimeUpdate);
+    currentAudio.removeEventListener('loadedmetadata', onLoadedMeta);
+    currentAudio.removeEventListener('ended', onEnded);
+  }
+  currentAudio = audio;
+  currentAudio.addEventListener('timeupdate', onTimeUpdate);
+  currentAudio.addEventListener('loadedmetadata', onLoadedMeta);
+  currentAudio.addEventListener('ended', onEnded);
+
+  applyVolume();
+  onLoadedMeta();
+}
+
+function onTimeUpdate() {
+  if (!currentAudio) return;
+  const dur = currentAudio.duration || 0;
+  const cur = currentAudio.currentTime || 0;
+  const pct = dur ? (cur / dur) * 100 : 0;
+  if (progressBar) progressBar.style.width = pct + '%';
+  if (currentTimeEl) currentTimeEl.textContent = formatTime(cur);
+  if (durationEl) durationEl.textContent = formatTime(dur);
+}
+
+function onLoadedMeta() {
+  if (!currentAudio) return;
+  const dur = currentAudio.duration || 0;
+  if (durationEl) durationEl.textContent = formatTime(dur);
+}
+
+function onEnded() {
+  nextButton.click();
+}
+
+if (progressContainer) {
+  progressContainer.addEventListener('click', (e) => {
+    if (!currentAudio || !isFinite(currentAudio.duration)) return;
+    const rect = progressContainer.getBoundingClientRect();
+    const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+    currentAudio.currentTime = currentAudio.duration * ratio;
+  });
+}
+
+function applyVolume() {
+  if (!currentAudio || !volumeSlider) return;
+  const val = volumeSlider.value === '' ? 100 : Number(volumeSlider.value);
+  const vol = Math.min(Math.max(val / 100, 0), 1);
+  currentAudio.volume = vol;
+}
+if (volumeSlider) {
+  if (volumeSlider.value === '') volumeSlider.value = 100;
+  volumeSlider.addEventListener('input', applyVolume);
+}
+
+const _origPlaySong = playSong;
+playSong = function(index) {
+  _origPlaySong(index);
+  hookAudio(playlist[index].element);
+};
+
+playButton.addEventListener('click', function () {
+  if (currentIndex !== null) {
+    hookAudio(playlist[currentIndex].element);
+  }
+});
+
+
+ const prtDiv = document.getElementById('prtDiv');
+ const workDiv = document.getElementById('workDiv');
+ const plusButton1 = document.getElementById('plusButton1');
+ const plusButton2 = document.getElementById('plusButton2');
+ const plusButton3 = document.getElementById('plusButton3');
+ const soundHelix1 = document.getElementById('soundHelix1');
+ const soundHelix2 = document.getElementById('soundHelix2');
+ const soundHelix3 = document.getElementById('soundHelix3');
+ const clearButton = document.getElementById('clearButton');
+
+ plusButton1.addEventListener("click", function() {
+     workDiv.style.display = 'inline-block';
+     soundHelix1.style.display = 'inline-block';
+     prtDiv.style.display = 'none';
+ });
+ plusButton2.addEventListener("click", function() {
+     workDiv.style.display = 'inline-block';
+     soundHelix2.style.display = 'inline-block';
+     prtDiv.style.display = 'none';
+ });
+  plusButton3.addEventListener("click", function() {
+     workDiv.style.display = 'inline-block';
+     soundHelix3.style.display = 'inline-block';
+     prtDiv.style.display = 'none';
+ });
+ clearButton.addEventListener("click", function() {
+     workDiv.style.display = 'none';
+     prtDiv.style.display = 'inline-block';
+ });
+
+
+ document.addEventListener("keydown", function(e) {
+    if (e.code === "Space") {
+        e.preventDefault(); 
+        if (currentIndex !== null) {
+            const audio = playlist[currentIndex].element;
+            if (audio.paused) {
+                audio.play();
+                playButton.style.display = "none";
+                pauseButton.style.display = "inline-block";
+            } else {
+                audio.pause();
+                pauseButton.style.display = "none";
+                playButton.style.display = "inline-block";
+            }
+        }
+    }
+
+    if (e.code === "ArrowRight") {
+        if (currentIndex !== null) {
+            let nextIndex = (currentIndex + 1) % playlist.length;
+            playSong(nextIndex);
+        }
+    }
+
+    if (e.code === "ArrowLeft") {
+        if (currentIndex !== null) {
+            let prevIndex = (currentIndex - 1 + playlist.length) % playlist.length;
+            playSong(prevIndex);
+        }
+    }
+});
+
+const loveButton = document.querySelector(".love-button");
+const likesDiv = document.querySelector(".right-side-div");
+const noLikesP = document.querySelector(".no-likes-p");
+
+let likedSongs = [];
+
+loveButton.addEventListener("click", function () {
+    if (currentIndex !== null) {
+        const currentSong = playlist[currentIndex].title;
+
+        if (likedSongs.includes(currentSong)) {
+            likedSongs = likedSongs.filter(song => song !== currentSong);
+        } else {
+            likedSongs.push(currentSong);
+        }
+
+        renderLikes();
+    }
+});
+function renderLikes() {
+    if (!noLikesP || !likesDiv) return;
+
+    const oldLikes = likesDiv.querySelectorAll(".like-item");
+    oldLikes.forEach(el => el.remove());
+
+    if (likedSongs.length === 0) {
+        noLikesP.style.display = "block";
+        noLikesP.style.setProperty("font-family", "Roboto, Arial", "important");
+        noLikesP.style.setProperty("font-size", "13px", "important");
+        noLikesP.style.setProperty("color", "#9CA3AF", "important");
+        noLikesP.style.setProperty("position", "absolute", "important");
+        noLikesP.style.setProperty("top", "120px", "important");
+        noLikesP.style.setProperty("left", "10px", "important");
+    } else {
+        noLikesP.style.display = "none";
+        likedSongs.forEach(song => {
+            const p = document.createElement("p");
+            p.textContent = song;
+            p.classList.add("like-item");
+            likesDiv.insertBefore(p, likesDiv.querySelector(".second-hr"));
+        });
+    }
+}
+  
+
+const shuffleButton = document.querySelector(".shuffle-button");
+let shuffleMode = false;
+
+shuffleButton.addEventListener("click", function() {
+    shuffleMode = !shuffleMode;
+    shuffleButton.style.color = shuffleMode ? "#1DB954" : "#9CA3AF";
+});
+
+function onEnded() {
+    if (shuffleMode) {
+        let randomIndex;
+        do {
+            randomIndex = Math.floor(Math.random() * playlist.length);
+        } while (randomIndex === currentIndex);
+        playSong(randomIndex);
+    } else {
+        nextButton.click();
+    }
+}
+
+
+
+const searchInput = document.querySelector(".main-input");
+
+searchInput.addEventListener("input", function() {
+    const query = searchInput.value.toLowerCase(); 
+    const songs = document.querySelectorAll(".song-own-div"); 
+
+    songs.forEach(song => {
+        const title = song.querySelector("p").textContent.toLowerCase();
+        if (title.includes(query)) {
+            song.style.display = "inline-block"; 
+        } else {
+            song.style.display = "none"; 
+        }
+    });
+});
+
+
+const createButton = document.querySelector(".create-button");
+const fileInput = document.getElementById("fileInput");
+const libaryDiv = document.querySelector(".libary-div");
+
+createButton.addEventListener("click", () => {
+    fileInput.click();
+});
+
+fileInput.addEventListener("change", (e) => {
+    const files = Array.from(e.target.files);
+    files.forEach(file => {
+        if (file.type.startsWith("audio/")) {
+            const url = URL.createObjectURL(file);
+
+
+            const newAudio = document.createElement("audio");
+            newAudio.src = url;
+            document.body.appendChild(newAudio);
+
+            const newIndex = playlist.length;
+            playlist.push({
+                element: newAudio,
+                src: url,
+                title: file.name.replace(/\.[^/.]+$/, "") 
+            });
+
+            const songDiv = document.createElement("div");
+            songDiv.classList.add("song-own-div");
+            songDiv.innerHTML = `
+                <button class="libary-sound-button">♪</button>
+                <p class="first-song-p">${file.name}</p>
+                <p class="demo-p">Local File</p>
+                <button class="second-plus-button">+</button>
+                <button class="threepoint-button">⋯</button>
+            `;
+            libaryDiv.appendChild(songDiv);
+
+            songDiv.addEventListener("click", () => playSong(newIndex));
+        }
+    });
+});
+
+</script>
+    </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "tracksMeta": [
+    {
+      "id": "me4faib78e63pp",
+      "title": "SoundHelix Song 1",
+      "artist": "Demo Artist",
+      "coverColor": "hsl(311 40% 20%)",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+    },
+    {
+      "id": "me4faib76e7r4a",
+      "title": "SoundHelix Song 2",
+      "artist": "Demo Artist",
+      "coverColor": "hsl(312 40% 20%)",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+    },
+    {
+      "id": "me4faib7esbv7y",
+      "title": "SoundHelix Song 3",
+      "artist": "Demo Artist",
+      "coverColor": "hsl(313 40% 20%)",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+    }
+  ],
+  "playlists": {},
+  "queue": [
+    "me4faib78e63pp"
+  ]
+}
